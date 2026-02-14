@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <title>Noche Especial en Pareja</title>
+    <title>Cita Virtual Especial en Pareja</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: "Segoe UI", system-ui, sans-serif;
-            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            background: radial-gradient(circle at top, #ffe1f0, #ee9ca7);
             color: #333;
             min-height: 100vh;
             display: flex;
@@ -19,11 +19,11 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.97);
             border-radius: 18px;
-            max-width: 900px;
+            max-width: 980px;
             width: 100%;
-            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
             padding: 30px 24px 32px;
         }
 
@@ -128,7 +128,9 @@
 
         .btn-row {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
+            gap: 8px;
             margin-top: 12px;
             margin-bottom: 6px;
         }
@@ -168,66 +170,70 @@
 </head>
 <body>
 <div class="container">
-    <h1>Noche Especial en Pareja</h1>
-    <p class="subtitle">Preguntas, recuerdos y pequeños retos para desconectarse del mundo y conectarse entre ustedes.</p>
+    <h1>Cita Virtual en Pareja</h1>
+    <p class="subtitle">
+        Tarjetas con preguntas y actividades pensadas para vivir un momento especial, aunque estén en la distancia.
+    </p>
 
     <div class="intro">
-        <strong>Cómo funciona:</strong><br>
-        Toquen una tarjeta para revelar una pregunta o actividad. Responden los dos, sin prisa,
-        escuchándose con calma. Pueden hacer todas las tarjetas o solo algunas.
+        <strong>Cómo usar esto en una videollamada:</strong><br>
+        Compartan pantalla o abran la misma página cada uno. Elijan quién abre la primera tarjeta,
+        léanla en voz alta y respondan los dos. No hay prisa: lo importante es escucharse y disfrutar.
     </div>
 
     <ul class="step-list">
-        <li>1. Pongan sus celulares en silencio o lejos de la mesa.</li>
-        <li>2. Pongan una música suave de fondo y, si pueden, alguna luz cálida (velas o lámpara).</li>
-        <li>3. Elijan al azar quién abre la primera tarjeta… y déjense llevar.</li>
+        <li>1. Conéctense por videollamada (cámara encendida si se sienten cómodos).</li>
+        <li>2. Bajen el brillo de la pantalla, pongan música suave de fondo si quieren.</li>
+        <li>3. Tomen bebida o snack que les guste a ambos (aunque estén en lugares distintos).</li>
+        <li>4. Vayan abriendo las cartas según el tiempo y la energía que tengan.</li>
     </ul>
 
     <div class="btn-row">
         <button onclick="abrirTodas()">Abrir todas las tarjetas</button>
+        <button onclick="cerrarTodas()">Cerrar todas</button>
     </div>
 
     <div class="cards-grid">
         <!-- Tarjeta 1 -->
         <div class="card" onclick="toggleCard(this)">
             <span class="card-badge">Recuerdo</span>
-            <div class="card-title">Nuestro momento favorito</div>
+            <div class="card-title">Nuestro primer momento especial</div>
             <div class="card-text">
-                Cada uno cuenta cuál ha sido su momento favorito juntos hasta hoy. Describan detalles:
-                qué olían, qué veían, qué sintieron. Luego, digan qué aprendieron de ese momento.
+                Cada uno recuerda el primer momento en el que sintió que esta relación podía ser algo
+                serio o diferente. Cuéntenlo con detalles: dónde estaban, qué pensaron, qué sintieron.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 2 -->
         <div class="card" onclick="toggleCard(this)">
-            <span class="card-badge">Pregunta</span>
-            <div class="card-title">Algo que agradeces</div>
+            <span class="card-badge">Agradecimiento</span>
+            <div class="card-title">3 cosas que agradeces</div>
             <div class="card-text">
-                Dile a tu pareja 3 cosas que realmente le agradeces: gestos, palabras, detalles o
-                momentos en los que te ha sostenido sin que tal vez se diera cuenta.
+                Menciona 3 cosas concretas que agradeces de tu pareja. Pueden ser detalles
+                diarios, apoyo emocional, paciencia, mensajes inesperados, etc.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 3 -->
         <div class="card" onclick="toggleCard(this)">
-            <span class="card-badge">Reto suave</span>
-            <div class="card-title">Mini carta en 5 minutos</div>
+            <span class="card-badge">Virtual</span>
+            <div class="card-title">Lo mejor de tenerte a distancia</div>
             <div class="card-text">
-                Tomen 5 minutos para escribir, en silencio, una mini carta a mano (o en el celular)
-                diciendo: “Esto es lo que más admiro de ti ahora mismo”. Luego léanlas en voz alta.
+                Aunque la distancia es difícil, digan una cosa que sienten que la relación a distancia
+                les ha enseñado o fortalecido (confianza, comunicación, creatividad, etc.).
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 4 -->
         <div class="card" onclick="toggleCard(this)">
-            <span class="card-badge">Futuro</span>
-            <div class="card-title">Un sueño a mediano plazo</div>
+            <span class="card-badge">Reto suave</span>
+            <div class="card-title">Foto del momento</div>
             <div class="card-text">
-                Cada uno comparte un sueño que le gustaría cumplir en los próximos 2–3 años.
-                Hablen de cómo podrían apoyarse mutuamente para que ese sueño sea más posible.
+                Tómense una foto de la videollamada (captura de pantalla o selfie con la cámara)
+                como recuerdo de esta cita virtual. Luego, elijan un nombre para esa foto.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
@@ -237,51 +243,152 @@
             <span class="card-badge">Conexión</span>
             <div class="card-title">3 cosas que te hacen sentir amado/a</div>
             <div class="card-text">
-                Cada uno menciona 3 cosas concretas que le hacen sentir querido/a 
-                (gestos, frases, detalles cotidianos). Intenten que sean cosas simples que puedan repetir.
+                Cada uno menciona 3 cosas concretas que le hacen sentir querido/a
+                (mensajes, llamadas inesperadas, emojis, audios, detalles en fechas importantes, etc.).
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 6 -->
         <div class="card" onclick="toggleCard(this)">
-            <span class="card-badge">Juego</span>
-            <div class="card-title">Si hoy fuera una película…</div>
+            <span class="card-badge">Futuro</span>
+            <div class="card-title">Primer plan cuando se vean</div>
             <div class="card-text">
-                Imaginen que este día juntos es una película. ¿Qué título tendría? ¿Qué género sería?
-                (comedia romántica, drama, aventura). Inventen una mini sinopsis entre los dos.
+                Imaginen que mañana pudieran verse en persona. Describan el primer plan
+                que les gustaría hacer juntos desde que se encuentran hasta que termina el día.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 7 -->
         <div class="card" onclick="toggleCard(this)">
-            <span class="card-badge">Cuidado</span>
-            <div class="card-title">Algo que quieres mejorar</div>
+            <span class="card-badge">Juego</span>
+            <div class="card-title">Si fueras una playlist…</div>
             <div class="card-text">
-                Cada uno comparte una cosa pequeña que le gustaría mejorar en la relación
-                (comunicación, tiempo juntos, detalles, etc.), pero siempre acompañado de
-                una propuesta concreta para hacerlo.
+                Elijan juntos qué tipo de playlist sería la otra persona (nombre, género, portada).
+                Si quieren, cada uno recomienda una canción para esa playlist y pueden escuchar un pedacito.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
 
         <!-- Tarjeta 8 -->
         <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Profundo</span>
+            <div class="card-title">Algo que te da miedo decir</div>
+            <div class="card-text">
+                Si se sienten seguros, compartan algo pequeño que les haya costado expresar:
+                un miedo, una inseguridad, algo que a veces no se atreven a decir, y escuchen sin juzgar.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 9 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Reto suave</span>
+            <div class="card-title">Mini carta en 5 minutos</div>
+            <div class="card-text">
+                Tomen 5 minutos para escribir, cada uno, una mini carta (en notas del cel o donde quieran)
+                titulada: “Esto es lo que más admiro de ti ahora mismo”. Luego léanlas en voz alta por cámara.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 10 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Virtual</span>
+            <div class="card-title">Tour express</div>
+            <div class="card-text">
+                Cada uno hace un mini “tour” de 30 segundos con la cámara mostrando su espacio:
+                un rincón favorito, algo que le recuerde a la otra persona, o algo que le dé paz.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 11 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Recuerdo</span>
+            <div class="card-title">Un mensaje que nunca olvidaste</div>
+            <div class="card-text">
+                Recuerden un mensaje (texto, nota de voz, llamada) de la otra persona que se les haya quedado
+                grabado. Cuéntenle por qué fue tan especial y qué sintieron cuando lo recibieron.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 12 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Cuidado</span>
+            <div class="card-title">Cómo puedo cuidarte mejor</div>
+            <div class="card-text">
+                Completen la frase: “Una forma sencilla en la que podrías cuidarme mejor es…”.
+                Intenten que sea algo concreto y alcanzable, no una crítica general.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 13 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Juego</span>
+            <div class="card-title">2 verdades y 1 mentira</div>
+            <div class="card-text">
+                Cada uno dice 2 cosas verdaderas y 1 falsa sobre sí mismo. La otra persona tiene
+                que adivinar cuál es la mentira. Luego cuenten un poco de historia detrás de las verdades.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 14 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Futuro</span>
+            <div class="card-title">Mapa de sueños</div>
+            <div class="card-text">
+                Hablen de 3 cosas que les gustaría que siguieran pasando en la relación en 1 año,
+                y 3 cosas nuevas que les encantaría empezar a construir juntos, a pesar de la distancia.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 15 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Conexión</span>
+            <div class="card-title">Tu lenguaje del amor</div>
+            <div class="card-text">
+                Digan cómo sienten más amor en la distancia: palabras, tiempo en llamada, detalles sorpresa,
+                apoyo en momentos difíciles, etc. Den ejemplos concretos para que el otro lo entienda mejor.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 16 -->
+        <div class="card" onclick="toggleCard(this)">
             <span class="card-badge">Cierre</span>
             <div class="card-title">Brindis final</div>
             <div class="card-text">
-                Con la bebida que tengan a la mano, hagan un pequeño brindis diciendo:
-                “Brindo por…”. Cada uno elige por qué brindar respecto a la relación, al presente
-                o al futuro que desean construir.
+                Con la bebida que tengan, hagan un brindis mirando a la cámara. Cada uno completa:
+                “Brindo por ti porque…” y “Brindo por nosotros porque…”. Hagan una captura de pantalla
+                del brindis si quieren guardarlo como recuerdo.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 17 (especial) -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Súper especial</span>
+            <div class="card-title">Sorpresa para tu yo del futuro</div>
+            <div class="card-text">
+                Cada uno escribe un mensaje para el otro con el asunto: “Para cuando me extrañes”.
+                Puede ser en correo, nota programada o mensaje que guardarán y enviarán en una fecha
+                especial (por ejemplo, dentro de 1 mes o el próximo aniversario). Pónganse de acuerdo
+                en la fecha, no se muestren lo que escriben hoy y prometan enviarlo ese día, pase lo que pase,
+                como un regalo adelantado para su futuro.
             </div>
             <div class="card-hint">Toca para ver la actividad</div>
         </div>
     </div>
 
     <p class="footer-note">
-        Pueden modificar las tarjetas, agregar nuevas preguntas o repetir esta actividad
-        cuando sientan que necesitan reconectar un poco más.
+        Pueden agregar más tarjetas modificando el texto de este archivo, o repetir la actividad en otra cita virtual
+        cambiando las preguntas según cómo vaya creciendo la relación.
     </p>
 </div>
 
@@ -293,6 +400,12 @@
     function abrirTodas() {
         document.querySelectorAll(".card").forEach(function(card) {
             card.classList.add("open");
+        });
+    }
+
+    function cerrarTodas() {
+        document.querySelectorAll(".card").forEach(function(card) {
+            card.classList.remove("open");
         });
     }
 </script>
