@@ -1,85 +1,300 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Escape del Amor 🔐💜</title>
+    <meta charset="UTF-8" />
+    <title>Noche Especial en Pareja</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<style>
-body{
-margin:0;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-background:linear-gradient(135deg,#ff4da6,#d633ff);
-color:white;
-font-family:'Segoe UI', sans-serif;
-text-align:center;
-}
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
-.card{
-background:rgba(0,0,0,0.4);
-padding:40px;
-border-radius:25px;
-width:90%;
-max-width:500px;
-box-shadow:0 0 30px rgba(255,0,255,0.6);
-}
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+            padding: 30px 24px 32px;
+        }
 
-input{
-padding:10px;
-border:none;
-border-radius:20px;
-margin-top:10px;
-text-align:center;
-}
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
 
-button{
-margin-top:15px;
-padding:10px 20px;
-border:none;
-border-radius:20px;
-background:#ff66cc;
-color:white;
-font-weight:bold;
-cursor:pointer;
-}
-</style>
+        .subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .intro {
+            background: #fff7fb;
+            border-left: 4px solid #f48fb1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .step-list {
+            margin: 18px 0 24px;
+            font-size: 0.95rem;
+        }
+
+        .step-list li {
+            margin-bottom: 6px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px 14px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: #f48fb1;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .card-text {
+            font-size: 0.92rem;
+            line-height: 1.4;
+            display: none; /* Oculto al inicio */
+        }
+
+        .card-hint {
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 6px;
+        }
+
+        .card.open .card-text {
+            display: block;
+        }
+
+        .card.open .card-hint {
+            display: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 18px;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 18px;
+            background: #f06292;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background: #ec407a;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px 16px 24px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
+<div class="container">
+    <h1>Noche Especial en Pareja</h1>
+    <p class="subtitle">Preguntas, recuerdos y pequeños retos para desconectarse del mundo y conectarse entre ustedes.</p>
 
-<div class="card">
-<h2>🔐 Desbloquea el mensaje secreto 💜</h2>
+    <div class="intro">
+        <strong>Cómo funciona:</strong><br>
+        Toquen una tarjeta para revelar una pregunta o actividad. Responden los dos, sin prisa,
+        escuchándose con calma. Pueden hacer todas las tarjetas o solo algunas.
+    </div>
 
-<p>1️⃣ ¿De qué color es mi corazón?</p>
-<input id="q1" placeholder="Escribe aquí">
+    <ul class="step-list">
+        <li>1. Pongan sus celulares en silencio o lejos de la mesa.</li>
+        <li>2. Pongan una música suave de fondo y, si pueden, alguna luz cálida (velas o lámpara).</li>
+        <li>3. Elijan al azar quién abre la primera tarjeta… y déjense llevar.</li>
+    </ul>
 
-<p>2️⃣ ¿Qué palabra representa lo nuestro?</p>
-<input id="q2" placeholder="Escribe aquí">
+    <div class="btn-row">
+        <button onclick="abrirTodas()">Abrir todas las tarjetas</button>
+    </div>
 
-<p>3️⃣ ¿Quién es mi persona favorita?</p>
-<input id="q3" placeholder="Escribe aquí">
+    <div class="cards-grid">
+        <!-- Tarjeta 1 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Recuerdo</span>
+            <div class="card-title">Nuestro momento favorito</div>
+            <div class="card-text">
+                Cada uno cuenta cuál ha sido su momento favorito juntos hasta hoy. Describan detalles:
+                qué olían, qué veían, qué sintieron. Luego, digan qué aprendieron de ese momento.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
 
-<button onclick="check()">Desbloquear 💖</button>
+        <!-- Tarjeta 2 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Pregunta</span>
+            <div class="card-title">Algo que agradeces</div>
+            <div class="card-text">
+                Dile a tu pareja 3 cosas que realmente le agradeces: gestos, palabras, detalles o
+                momentos en los que te ha sostenido sin que tal vez se diera cuenta.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
 
-<div id="result"></div>
+        <!-- Tarjeta 3 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Reto suave</span>
+            <div class="card-title">Mini carta en 5 minutos</div>
+            <div class="card-text">
+                Tomen 5 minutos para escribir, en silencio, una mini carta a mano (o en el celular)
+                diciendo: “Esto es lo que más admiro de ti ahora mismo”. Luego léanlas en voz alta.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Futuro</span>
+            <div class="card-title">Un sueño a mediano plazo</div>
+            <div class="card-text">
+                Cada uno comparte un sueño que le gustaría cumplir en los próximos 2–3 años.
+                Hablen de cómo podrían apoyarse mutuamente para que ese sueño sea más posible.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Conexión</span>
+            <div class="card-title">3 cosas que te hacen sentir amado/a</div>
+            <div class="card-text">
+                Cada uno menciona 3 cosas concretas que le hacen sentir querido/a 
+                (gestos, frases, detalles cotidianos). Intenten que sean cosas simples que puedan repetir.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Juego</span>
+            <div class="card-title">Si hoy fuera una película…</div>
+            <div class="card-text">
+                Imaginen que este día juntos es una película. ¿Qué título tendría? ¿Qué género sería?
+                (comedia romántica, drama, aventura). Inventen una mini sinopsis entre los dos.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 7 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Cuidado</span>
+            <div class="card-title">Algo que quieres mejorar</div>
+            <div class="card-text">
+                Cada uno comparte una cosa pequeña que le gustaría mejorar en la relación
+                (comunicación, tiempo juntos, detalles, etc.), pero siempre acompañado de
+                una propuesta concreta para hacerlo.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+
+        <!-- Tarjeta 8 -->
+        <div class="card" onclick="toggleCard(this)">
+            <span class="card-badge">Cierre</span>
+            <div class="card-title">Brindis final</div>
+            <div class="card-text">
+                Con la bebida que tengan a la mano, hagan un pequeño brindis diciendo:
+                “Brindo por…”. Cada uno elige por qué brindar respecto a la relación, al presente
+                o al futuro que desean construir.
+            </div>
+            <div class="card-hint">Toca para ver la actividad</div>
+        </div>
+    </div>
+
+    <p class="footer-note">
+        Pueden modificar las tarjetas, agregar nuevas preguntas o repetir esta actividad
+        cuando sientan que necesitan reconectar un poco más.
+    </p>
 </div>
 
 <script>
-function check(){
-let a=document.getElementById("q1").value.toLowerCase();
-let b=document.getElementById("q2").value.toLowerCase();
-let c=document.getElementById("q3").value.toLowerCase();
+    function toggleCard(card) {
+        card.classList.toggle("open");
+    }
 
-if(a.includes("rosa") && b.includes("amor") && (c.includes("yo") || c.includes("tu"))){
-document.getElementById("result").innerHTML="<h3>💜 Lo lograste...<br>El verdadero escape es que ya estoy atrapado/a en ti 💘</h3>";
-}else{
-document.getElementById("result").innerHTML="<p>❌ Algunas respuestas no son correctas... intenta otra vez 💕</p>";
-}
-}
+    function abrirTodas() {
+        document.querySelectorAll(".card").forEach(function(card) {
+            card.classList.add("open");
+        });
+    }
 </script>
-
 </body>
 </html>
