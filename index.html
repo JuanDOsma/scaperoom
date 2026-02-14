@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape del Amor 🔐💜</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4da6,#d633ff);
+color:white;
+font-family:'Segoe UI', sans-serif;
+text-align:center;
+}
+
+.card{
+background:rgba(0,0,0,0.4);
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+box-shadow:0 0 30px rgba(255,0,255,0.6);
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:20px;
+margin-top:10px;
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff66cc;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>🔐 Desbloquea el mensaje secreto 💜</h2>
+
+<p>1️⃣ ¿De qué color es mi corazón?</p>
+<input id="q1" placeholder="Escribe aquí">
+
+<p>2️⃣ ¿Qué palabra representa lo nuestro?</p>
+<input id="q2" placeholder="Escribe aquí">
+
+<p>3️⃣ ¿Quién es mi persona favorita?</p>
+<input id="q3" placeholder="Escribe aquí">
+
+<button onclick="check()">Desbloquear 💖</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function check(){
+let a=document.getElementById("q1").value.toLowerCase();
+let b=document.getElementById("q2").value.toLowerCase();
+let c=document.getElementById("q3").value.toLowerCase();
+
+if(a.includes("rosa") && b.includes("amor") && (c.includes("yo") || c.includes("tu"))){
+document.getElementById("result").innerHTML="<h3>💜 Lo lograste...<br>El verdadero escape es que ya estoy atrapado/a en ti 💘</h3>";
+}else{
+document.getElementById("result").innerHTML="<p>❌ Algunas respuestas no son correctas... intenta otra vez 💕</p>";
+}
+}
+</script>
+
+</body>
+</html>
